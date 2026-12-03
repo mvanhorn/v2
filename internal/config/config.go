@@ -8,4 +8,4 @@ import "miniflux.app/v2/internal/version"
 // Opts holds parsed configuration options.
 var Opts *configOptions
 
-var defaultHTTPClientUserAgent = "Mozilla/5.0 (compatible; Miniflux/" + version.Version + "; +https://miniflux.app)"
+var defaultHTTPClientUserAgent = "Miniflux/" + version.Version + " (+https://miniflux.app)"

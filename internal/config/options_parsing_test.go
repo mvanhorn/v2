@@ -6,6 +6,8 @@ package config // import "miniflux.app/v2/internal/config"
 import (
 	"slices"
 	"testing"
+
+	"miniflux.app/v2/internal/version"
 )
 
 func TestBaseURLOptionParsing(t *testing.T) {
@@ -643,8 +645,8 @@ func TestHTTPServerMaxBodySizeOptionParsing(t *testing.T) {
 func TestHTTPClientUserAgentOptionParsing(t *testing.T) {
 	configParser := NewConfigParser()
 
-	if configParser.options.HTTPClientUserAgent() != defaultHTTPClientUserAgent {
-		t.Fatalf("Expected HTTP_CLIENT_USER_AGENT to have default value")
+	if configParser.options.HTTPClientUserAgent() != "Miniflux/"+version.Version+" (+https://miniflux.app)" {
+		t.Fatalf("Expected HTTP_CLIENT_USER_AGENT to be 'Miniflux/%s (+https://miniflux.app)' by default, got '%s'", version.Version, configParser.options.HTTPClientUserAgent())
 	}
 
 	if err := configParser.parseLines([]string{"HTTP_CLIENT_USER_AGENT=Custom User Agent"}); err != nil {
